@@ -1,0 +1,438 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Local AI Studio</title>
+
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}"
+    />
+  </head>
+
+  <body>
+    <!-- ===================================== -->
+    <!-- NEURAL NETWORK BACKGROUND -->
+    <!-- ===================================== -->
+
+    <canvas id="networkCanvas"></canvas>
+
+    <!-- ===================================== -->
+    <!-- NAVBAR -->
+    <!-- ===================================== -->
+
+    <nav class="navbar">
+      <div class="logo">
+        <div class="logo-box">AI</div>
+
+        <h2>Local AI Studio</h2>
+      </div>
+
+      <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+
+        <li><a href="#live">Live AI</a></li>
+
+        <li><a href="#upload">Upload</a></li>
+
+        <li><a href="#features">Features</a></li>
+
+        <li><a href="#about">About</a></li>
+      </ul>
+    </nav>
+
+    <!-- ===================================== -->
+    <!-- HOME SECTION -->
+    <!-- ===================================== -->
+
+    <section id="home" class="hero-section">
+      <div class="hero-content">
+        <h1>AI Powered Object Recognition System</h1>
+
+        <p>
+          Real-time intelligent object detection system using TensorFlow,
+          OpenCV, CNN architecture, and Deep Learning.
+        </p>
+
+        <div class="hero-buttons">
+          <a href="#live" class="primary-btn"> Start Live Detection </a>
+
+          <a href="#features" class="secondary-btn"> Explore System </a>
+        </div>
+
+        <div class="hero-cards">
+          <div class="mini-card">
+            <h3>224x224</h3>
+
+            <span>Input Image Size</span>
+          </div>
+
+          <div class="mini-card">
+            <h3>CNN</h3>
+
+            <span>Transfer Learning Ready</span>
+          </div>
+
+          <div class="mini-card">
+            <h3>Local</h3>
+
+            <span>No External Training Website</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================== -->
+    <!-- LIVE AI SECTION -->
+    <!-- ===================================== -->
+
+    <section id="live" class="live-section">
+      <div class="live-container">
+        <!-- LEFT SIDE -->
+
+        <div class="camera-panel">
+          <div class="panel-title">
+            <h2>Live AI Detection</h2>
+          </div>
+
+          <div class="camera-wrapper">
+            <!-- LIVE CAMERA STREAM -->
+
+            <img id="video-feed" src="/video" alt="Live Camera Feed" />
+
+            <!-- CAPTURE CANVAS -->
+
+            <canvas id="captureCanvas"></canvas>
+
+            <!-- AI OVERLAY -->
+
+            <div id="predictionOverlay">Waiting for Camera...</div>
+          </div>
+
+          <div class="camera-buttons">
+            <button id="startCameraBtn">Start Camera</button>
+
+            <button id="captureBtn">Capture Image</button>
+
+            <button id="predictBtn">Predict Live</button>
+          </div>
+
+          <div class="camera-tags">
+            <span>✔ Real-Time Detection</span>
+
+            <span>✔ CNN Prediction</span>
+
+            <span>✔ Blur Detection</span>
+          </div>
+        </div>
+
+        <!-- RIGHT SIDE -->
+
+        <div class="details-panel">
+          <h2>Image Details</h2>
+
+          <div class="preview-box">
+            <img
+              id="capturedPreview"
+              src="https://cdn-icons-png.flaticon.com/512/4712/4712027.png"
+            />
+          </div>
+
+          <div class="prediction-card">
+            <div class="prediction-top">
+              <div>
+                <span>Prediction</span>
+
+                <h3 id="detailPrediction">--</h3>
+              </div>
+
+              <div>
+                <span>Confidence</span>
+
+                <h3 id="detailConfidence">0%</h3>
+              </div>
+            </div>
+
+            <div class="progress-bar">
+              <div id="confidenceBar"></div>
+            </div>
+          </div>
+
+          <div class="detail-grid">
+            <div class="detail-box">
+              <span>Resolution</span>
+
+              <h4 id="detailResolution">--</h4>
+            </div>
+
+            <div class="detail-box">
+              <span>Blur Status</span>
+
+              <h4 id="detailBlur">--</h4>
+            </div>
+
+            <div class="detail-box">
+              <span>Brightness</span>
+
+              <h4 id="detailBrightness">--</h4>
+            </div>
+
+            <div class="detail-box">
+              <span>Timestamp</span>
+
+              <h4 id="detailTime">--</h4>
+            </div>
+          </div>
+
+          <div class="history-panel">
+            <div class="history-title">
+              <h3>Recent Test Images</h3>
+
+              <button id="clearHistory">Clear</button>
+            </div>
+
+            <div id="historyContainer"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================== -->
+    <!-- UPLOAD SECTION -->
+    <!-- ===================================== -->
+
+    <section id="upload" class="upload-section">
+      <div class="upload-header">
+        <span>MANUAL TESTING</span>
+
+        <h1>Upload Image</h1>
+
+        <p>
+          Test stored images when webcam testing is not enough for the
+          demonstration.
+        </p>
+      </div>
+
+      <div class="upload-box">
+        <input type="file" id="fileInput" />
+
+        <button id="uploadPredictBtn">Predict Upload</button>
+      </div>
+
+      <div class="upload-preview">
+        <img
+          id="previewImage"
+          src="https://cdn-icons-png.flaticon.com/512/4712/4712109.png"
+        />
+      </div>
+    </section>
+
+    <!-- ===================================== -->
+    <!-- FEATURES SECTION -->
+    <!-- ===================================== -->
+
+    <section id="features" class="features-section">
+      <div class="feature-header">
+        <span>PROJECT STUDY AREA</span>
+
+        <h1>Clickable Feature Details</h1>
+
+        <p>Click each module to understand how the project works internally.</p>
+      </div>
+
+      <div class="feature-layout">
+        <!-- LEFT -->
+
+        <div class="feature-list">
+          <div class="feature-item active" data-feature="ai">
+            <div class="feature-icon">AI</div>
+
+            <div>
+              <h3>AI Model</h3>
+
+              <p>CNN architecture, labels, transfer learning</p>
+            </div>
+          </div>
+
+          <div class="feature-item" data-feature="realtime">
+            <div class="feature-icon">RT</div>
+
+            <div>
+              <h3>Real-Time Detection</h3>
+
+              <p>Webcam streaming and live prediction</p>
+            </div>
+          </div>
+
+          <div class="feature-item" data-feature="smart">
+            <div class="feature-icon">SD</div>
+
+            <div>
+              <h3>Smart Detection</h3>
+
+              <p>Blur analysis and confidence threshold</p>
+            </div>
+          </div>
+
+          <div class="feature-item" data-feature="dataset">
+            <div class="feature-icon">DS</div>
+
+            <div>
+              <h3>Dataset Builder</h3>
+
+              <p>Class-wise image collection and augmentation</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT -->
+
+        <div class="feature-details">
+          <span>AI MODEL ARCHITECTURE</span>
+
+          <h1 id="featureTitle">MobileNetV2 Based Transfer Learning</h1>
+
+          <p id="featureDescription">
+            TensorFlow based transfer learning architecture using CNN layers and
+            optimized image preprocessing.
+          </p>
+
+          <ul id="featureList">
+            <li>224x224 preprocessing</li>
+
+            <li>TensorFlow + Keras</li>
+
+            <li>Transfer learning model</li>
+
+            <li>labels.json generation</li>
+
+            <li>Model export support</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- WORKFLOW -->
+
+      <div class="workflow-section">
+        <h1>Project Workflow</h1>
+
+        <div class="workflow-grid">
+          <div class="workflow-box">1 Capture Images</div>
+
+          <div class="workflow-box">2 Dataset Collection</div>
+
+          <div class="workflow-box">3 Apply Augmentation</div>
+
+          <div class="workflow-box">4 Train CNN Model</div>
+
+          <div class="workflow-box">5 Test Live Camera</div>
+
+          <div class="workflow-box">6 Save Prediction History</div>
+
+          <div class="workflow-box">7 Export Model</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================== -->
+    <!-- ABOUT SECTION -->
+    <!-- ===================================== -->
+
+    <section class="about-section" id="about">
+      <div class="about-container">
+        <!-- LEFT VISUAL -->
+
+        <div class="about-left">
+          <div class="about-visual-card">
+            <div class="ai-orbit orbit1"></div>
+            <div class="ai-orbit orbit2"></div>
+
+            <div class="ai-core">
+              <div class="ai-core-inner">
+                <h2>AI</h2>
+
+                <p>Deep Learning</p>
+              </div>
+            </div>
+
+            <div class="floating-node node1"></div>
+            <div class="floating-node node2"></div>
+            <div class="floating-node node3"></div>
+            <div class="floating-node node4"></div>
+          </div>
+        </div>
+
+        <!-- RIGHT CONTENT -->
+
+        <div class="about-right">
+          <span class="section-tag"> ABOUT PROJECT </span>
+
+          <h1>Local, Practical, and Demonstration Ready</h1>
+
+          <p class="about-text">
+            Local AI Studio is an intelligent image classification system
+            designed to train custom object-recognition models directly on a
+            laptop. It provides complete control over dataset collection,
+            preprocessing, model training, real-time inference, testing, and
+            export.
+          </p>
+
+          <!-- CLICKABLE CARDS -->
+
+          <div class="about-card-grid">
+            <div class="about-card">
+              <h3>Real-World Dataset</h3>
+
+              <p>
+                Capture real object samples from different lighting, angles, and
+                distance conditions.
+              </p>
+            </div>
+
+            <div class="about-card">
+              <h3>Deep Learning Pipeline</h3>
+
+              <p>
+                Uses preprocessing, augmentation, CNN training, and confidence
+                analysis.
+              </p>
+            </div>
+
+            <div class="about-card">
+              <h3>Local Model Training</h3>
+
+              <p>
+                Trains models fully on the local system without cloud
+                dependency.
+              </p>
+            </div>
+
+            <div class="about-card">
+              <h3>Professional Output</h3>
+
+              <p>Exports models, labels, metadata, and prediction history.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================== -->
+    <!-- FOOTER -->
+    <!-- ===================================== -->
+
+    <footer>
+      <h1>Local AI Studio</h1>
+
+      <p>AI + ML Based Real-Time Image Classification System</p>
+    </footer>
+
+    <!-- ===================================== -->
+    <!-- SCRIPT -->
+    <!-- ===================================== -->
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+  </body>
+</html>

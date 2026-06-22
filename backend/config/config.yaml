@@ -1,0 +1,36 @@
+# =========================
+# MODEL CONFIGURATION
+# =========================
+model:
+  path: backend/models/best/best_model.h5
+  img_size: 224
+
+# =========================
+# DATA PATHS
+# =========================
+data:
+  raw: backend/data/raw
+  processed: backend/data/processed
+  test_logs: backend/data/test_logs
+
+# =========================
+# TRAINING SETTINGS
+# =========================
+training:
+  batch_size: 32
+  epochs: 10
+  learning_rate: 0.001
+
+# =========================
+# PREDICTION SETTINGS
+# =========================
+prediction:
+  confidence_threshold: 0.80
+
+# =========================
+# CAMERA SETTINGS
+# =========================
+camera:
+  external_start_index: 1
+  external_end_index: 4
+  fallback_index: 0
